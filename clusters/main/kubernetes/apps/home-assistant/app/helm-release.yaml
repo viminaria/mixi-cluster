@@ -46,7 +46,7 @@ spec:
           - host: home.${DOMAIN_0}
     persistence:
       config:
-        enable: true
+        enabled: true
         type: nfs
         path: ${HOMEASSISTANT_NFS_PATH}
         server: ${PROXMOX_IP}
