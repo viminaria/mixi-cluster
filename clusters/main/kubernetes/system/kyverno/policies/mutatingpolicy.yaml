@@ -49,23 +49,25 @@ spec:
             JSONPatch{
               op: "add",
               path: "/spec/initContainers",
-              value: Object.spec.initContainers{
-                name: "mmproj-downloader",
-                image: "curlimages/curl:latest",
-                command: ["sh", "-c", "curl -f --retry 3 --retry-delay 5 -L -o /models/mmproj.gguf https://huggingface.co/byteshape/Qwen3.6-35B-A3B-MTP-GGUF/resolve/main/mmproj-bf16.gguf"],
-                securityContext: Object.spec.initContainers.securityContext{
-                  allowPrivilegeEscalation: false,
-                  readOnlyRootFilesystem: false,
-                  runAsUser: 1000,
-                  runAsGroup: 1000,
-                  capabilities: Object.spec.initContainers.securityContext.capabilities{
-                    drop: ["ALL"]
-                  }
-                },
-                volumeMounts: [Object.spec.initContainers.volumeMounts{
-                  name: "model-cache",
-                  mountPath: "/models"
-                }]
-              }
+              value: [
+                Object.spec.initContainers{
+                  name: "mmproj-downloader",
+                  image: "curlimages/curl:latest",
+                  command: ["sh", "-c", "curl -f --retry 3 --retry-delay 5 -L -o /models/mmproj.gguf https://huggingface.co/byteshape/Qwen3.6-35B-A3B-MTP-GGUF/resolve/main/mmproj-bf16.gguf"],
+                  securityContext: Object.spec.initContainers.securityContext{
+                    allowPrivilegeEscalation: false,
+                    readOnlyRootFilesystem: false,
+                    runAsUser: 1000,
+                    runAsGroup: 1000,
+                    capabilities: Object.spec.initContainers.securityContext.capabilities{
+                      drop: ["ALL"]
+                    }
+                  },
+                  volumeMounts: [Object.spec.initContainers.volumeMounts{
+                    name: "model-cache",
+                    mountPath: "/models"
+                  }]
+                }
+              ]
             }
           ]
