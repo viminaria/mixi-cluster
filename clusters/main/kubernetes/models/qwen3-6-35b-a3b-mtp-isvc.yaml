@@ -6,7 +6,7 @@ metadata:
   namespace: llmkube-system
 spec:
   modelRef: qwen3-6-35b-a3b-mtp
-  image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b10991
+  image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b12855
   runtimeClassName: nvidia
   podSecurityContext:
     runAsUser: 1000
