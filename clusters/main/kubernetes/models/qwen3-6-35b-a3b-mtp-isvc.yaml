@@ -48,6 +48,7 @@ spec:
     - --reasoning-preserve
     - -b
     - "2048"
+    - --allow-unauthenticated-tools
   replicas: 1
   cacheTypeK: q8_0
   cacheTypeV: q8_0
