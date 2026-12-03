@@ -49,7 +49,7 @@ spec:
     type: draft-mtp
     nDraftMax: 3
     pMin: 0.55
-  replicas: 0
+  replicas: 1
   cacheTypeK: q8_0
   cacheTypeV: q8_0
   contextSize: 262144

@@ -49,7 +49,7 @@ spec:
     type: draft-dspark
     draftModel: dspark-Inkling-2-Mini-Q8_0.gguf
     nDraftMax: 2
-  replicas: 1
+  replicas: 0
   cacheTypeK: q8_0
   cacheTypeV: q8_0
   contextSize: 131072
