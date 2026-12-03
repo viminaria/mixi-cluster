@@ -49,7 +49,7 @@ spec:
     - -b
     - "2048"
     - --allow-unauthenticated-tools
-  replicas: 1
+  replicas: 0
   cacheTypeK: q8_0
   cacheTypeV: q8_0
   contextSize: 131072

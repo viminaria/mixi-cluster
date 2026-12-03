@@ -1,0 +1,18 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: inkling2-mini
+  namespace: llmkube-system
+spec:
+  source: https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/blob/main/Inkling-2-Mini-UD-Q4_K_XL.gguf
+  format: gguf
+  quantization: Q4_K_XL
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 2
+  resources:
+    cpu: "4"
+    memory: "16Gi"
