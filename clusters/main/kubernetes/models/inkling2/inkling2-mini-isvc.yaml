@@ -16,7 +16,7 @@ spec:
     - --n-gpu-layers
     - "60"
     - --tensor-split
-    - "0.50,0.50"
+    - "0.3,0.7"
     - --reasoning
     - on
     - --metrics
@@ -49,10 +49,10 @@ spec:
     type: draft-dspark
     draftModel: dspark-Inkling-2-Mini-Q8_0.gguf
     nDraftMax: 2
-  replicas: 0
+  replicas: 1
   cacheTypeK: q8_0
   cacheTypeV: q8_0
-  contextSize: 65536
+  contextSize: 131072
   flashAttention: true
   resources:
     gpu: 2
