@@ -26,11 +26,11 @@ spec:
     - --tools
     - all
     - --temp
-    - "0.9"
+    - "1.0"
     - --top-p
-    - "0.95"
+    - "1.0"
     - --top-k
-    - "20"
+    - "0"
     - --min-p
     - "0.0"
     - --presence-penalty
@@ -39,16 +39,16 @@ spec:
     - "1.0"
     - --fit
     - off
-    - --spec-type
-    - draft-mtp
-    - --spec-draft-n-max
-    - "3"
-    - --spec-draft-p-min
-    - "0.55"
+    - --n-gpu-layers-draft
+    - "99"
     - --reasoning-preserve
     - -b
     - "2048"
     - --allow-unauthenticated-tools
+  speculativeDecoding:
+    type: draft-dspark
+    draftModel: dspark-Inkling-2-Mini-Q8_0.gguf
+    nDraftMax: 2
   replicas: 1
   cacheTypeK: q8_0
   cacheTypeV: q8_0

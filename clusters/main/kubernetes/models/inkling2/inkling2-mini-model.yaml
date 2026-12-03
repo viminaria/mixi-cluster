@@ -5,9 +5,15 @@ metadata:
   name: inkling2-mini
   namespace: llmkube-system
 spec:
-  source: https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/blob/main/Inkling-2-Mini-UD-Q4_K_XL.gguf
+  source: hf://unsloth/Inkling-2-Mini-GGUF
   format: gguf
   quantization: Q4_K_XL
+  files:
+    # Primary must be files[0].
+    - Inkling-2-Mini-UD-Q4_K_XL.gguf
+    # DSpark drafter, staged alongside the target and passed to llama.cpp as -md.
+    - dspark-Inkling-2-Mini-Q8_0.gguf
+  mmproj: mmproj-F16.gguf
   hardware:
     accelerator: cuda
     gpu:
