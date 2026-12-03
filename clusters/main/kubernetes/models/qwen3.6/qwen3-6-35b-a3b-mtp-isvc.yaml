@@ -48,7 +48,7 @@ spec:
     nDraftMax: 3
     pMin: 0.55
   replicas: 1
-  cacheTypeK: q8_0
+  cacheTypeK: q4_0
   cacheTypeV: q8_0
   contextSize: 98304
   flashAttention: true
