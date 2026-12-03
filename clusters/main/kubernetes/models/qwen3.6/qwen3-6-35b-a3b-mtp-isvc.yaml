@@ -16,7 +16,7 @@ spec:
     - --n-gpu-layers
     - "60"
     - --tensor-split
-    - "0.7,0.3"
+    - "0.55,0.45"
     - --reasoning
     - on
     - --metrics
@@ -39,6 +39,8 @@ spec:
     - "1.0"
     - --fit
     - off
+    # Keep the multimodal projector on CPU: it does not fit beside the model.
+    - --no-mmproj-offload
     - --reasoning-preserve
     - -b
     - "2048"
@@ -48,9 +50,9 @@ spec:
     nDraftMax: 3
     pMin: 0.55
   replicas: 1
-  cacheTypeK: q4_0
-  cacheTypeV: q4_0
-  contextSize: 65536
+  cacheTypeK: q8_0
+  cacheTypeV: q8_0
+  contextSize: 262144
   flashAttention: true
   resources:
     gpu: 2
