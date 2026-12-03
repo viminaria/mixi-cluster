@@ -49,8 +49,8 @@ spec:
     pMin: 0.55
   replicas: 1
   cacheTypeK: q4_0
-  cacheTypeV: q8_0
-  contextSize: 98304
+  cacheTypeV: q4_0
+  contextSize: 65536
   flashAttention: true
   resources:
     gpu: 2
