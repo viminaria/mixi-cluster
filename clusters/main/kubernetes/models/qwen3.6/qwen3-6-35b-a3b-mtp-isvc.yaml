@@ -39,17 +39,15 @@ spec:
     - "1.0"
     - --fit
     - off
-    - --spec-type
-    - draft-mtp
-    - --spec-draft-n-max
-    - "3"
-    - --spec-draft-p-min
-    - "0.55"
     - --reasoning-preserve
     - -b
     - "2048"
     - --allow-unauthenticated-tools
-  replicas: 0
+  speculativeDecoding:
+    type: draft-mtp
+    nDraftMax: 3
+    pMin: 0.55
+  replicas: 1
   cacheTypeK: q8_0
   cacheTypeV: q8_0
   contextSize: 131072
