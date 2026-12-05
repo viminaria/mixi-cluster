@@ -56,6 +56,9 @@ spec:
     type: draft-mtp
     nDraftMax: 2
   replicas: 1
+  # Single slot: llama.cpp defaults to 4, and MTP replay on qwen4exp is unstable
+  # with multiple slots (llama.cpp #33673); this also keeps KV cache VRAM down.
+  parallelSlots: 1
   cacheTypeK: q4_0
   cacheTypeV: q4_0
   contextSize: 131072
