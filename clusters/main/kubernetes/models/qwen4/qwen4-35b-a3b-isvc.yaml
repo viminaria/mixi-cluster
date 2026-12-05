@@ -1,0 +1,68 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen4-35b-a3b
+  namespace: llmkube-system
+spec:
+  modelRef: qwen4-35b-a3b
+  image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b13004
+  runtimeClassName: nvidia
+  podSecurityContext:
+    runAsUser: 1000
+    fsGroup: 1000
+  priorityClassName: llmkube-llmkube-normal
+  extraArgs:
+    - --n-gpu-layers
+    - "99"
+    - --tensor-split
+    - "0.5,0.5"
+    - --reasoning
+    - on
+    - --metrics
+    - --jinja
+    - --cache-reuse
+    - "1"
+    - --tools
+    - all
+    - --temp
+    - "1.0"
+    - --top-p
+    - "0.95"
+    - --top-k
+    - "20"
+    - --min-p
+    - "0.0"
+    - --presence-penalty
+    - "0.0"
+    - --repeat-penalty
+    - "1.0"
+    - --fit
+    - off
+    - --load-mode
+    - mmap
+    - --lazy-mode
+    - "off"
+    - --no-mmproj-offload
+    - --reasoning-preserve
+    - -b
+    - "2048"
+    - --allow-unauthenticated-tools
+  # Move the ~11.5 GB n-gram embedding table to host RAM (--override-tensor).
+  tensorOverrides:
+    - per_layer_token_embd=CPU
+  speculativeDecoding:
+    # Qwen4 carries its MTP head inside the target weights: no drafter file.
+    type: draft-mtp
+    nDraftMax: 2
+  replicas: 1
+  cacheTypeK: q4_0
+  cacheTypeV: q4_0
+  contextSize: 131072
+  flashAttention: true
+  resources:
+    gpu: 2
+    cpu: "4"
+    # Engram table (~11.5 GiB) + mmap page cache live in host RAM.
+    hostMemory: "24Gi"
+    memoryLimit: "32Gi"

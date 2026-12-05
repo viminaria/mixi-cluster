@@ -1,0 +1,26 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen4-35b-a3b
+  namespace: llmkube-system
+spec:
+  source: hf://unsloth/Qwen4-35B-A3B-GGUF
+  format: gguf
+  quantization: IQ4_XS
+  files:
+    # Primary must be files[0]. Unsloth ships this quant as a two-part split GGUF.
+    - UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+    # Second shard holds the ~11.5 GB n-gram engram table; kept off the GPUs
+    # via InferenceService.spec.tensorOverrides.
+    - UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
+  # Multimodal projector, staged from the same repo and passed to llama.cpp as --mmproj.
+  mmproj: mmproj-BF16.gguf
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 2
+  resources:
+    cpu: "4"
+    memory: "24Gi"
