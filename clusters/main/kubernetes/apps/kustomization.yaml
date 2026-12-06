@@ -15,10 +15,10 @@ resources:
   - viminariacom-static/ks.yaml
   - frigate/ks.yaml
   - grafana/ks.yaml
-  # - nextcloud/ks.yaml
   - home-assistant/ks.yaml
   - valkey/ks.yaml
   - n8n/ks.yaml
-  # - valheim/ks.yaml
-  - vikunja/ks.yaml
   - linkwarden/ks.yaml
+  - gitlab-runner/ks.yaml  - nextcloud/ks.yaml
+  - valheim/ks.yaml
+  - vikunja/ks.yaml

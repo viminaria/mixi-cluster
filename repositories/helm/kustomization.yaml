@@ -19,4 +19,5 @@ resources:
   - kyverno.yaml
   - grafana-community.yaml
   - grafana.yaml
+  - gitlab-runner.yaml
 # more goes here!
