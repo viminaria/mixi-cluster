@@ -19,6 +19,7 @@ resources:
   - valkey/ks.yaml
   - n8n/ks.yaml
   - linkwarden/ks.yaml
-  - gitlab-runner/ks.yaml  - nextcloud/ks.yaml
+  - gitlab-runner/ks.yaml
+  - nextcloud/ks.yaml
   - valheim/ks.yaml
   - vikunja/ks.yaml
