@@ -1,0 +1,10 @@
+---
+apiVersion: longhorn.io/v1beta2
+kind: BackupTarget
+metadata:
+  name: default
+  namespace: longhorn-system
+spec:
+  backupTargetURL: s3://${S3_BUCKET}@${S3_REGION}/
+  credentialSecret: longhorn-backup-s3
+  pollInterval: 5m
